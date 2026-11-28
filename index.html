@@ -86,7 +86,7 @@ html, body {
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  -moz-font-smoothing: grayscale;
   line-height: 1.5;
   text-rendering: optimizeSpeed;
   font-display: swap;
@@ -1015,9 +1015,9 @@ footer {
     gaLoaded = true;
     const gaScript = document.createElement('script');
     gaScript.async = true;
-    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-KMZN2HX64F";
+    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-M443VPNSZH";
     document.head.appendChild(gaScript);
-    gtag('config', 'G-KMZN2HX64F');
+    gtag('config', 'G-M443VPNSZH');
   }
 
   // تفعيل التحليلات فوراً عند أول تفاعل حقيقي من الزائر
@@ -1245,52 +1245,30 @@ footer {
       showToast(successMsg, true);
       return;
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        showToast(successMsg, true);
-      }).catch(() => fallbackCopy(text, successMsg));
-    } else {
-      fallbackCopy(text, successMsg);
-    }
-  }
-
-  function fallbackCopy(text, successMsg) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand('copy');
+    navigator.clipboard.writeText(text).then(() => {
       showToast(successMsg, true);
-    } catch (e) {
-      showToast('فشل النسخ تلقائياً', false);
-    }
-    document.body.removeChild(ta);
+    }).catch(() => {
+      showToast("تعذر نسخ النص تلقائياً", false);
+    });
   }
 
-  let toastTimeout = null;
   function showToast(msg, isSuccess = true) {
     const toast = document.getElementById('toastNotification');
-    const toastMsg = document.getElementById('toastMessage');
-    const toastIcon = document.getElementById('toastIcon');
-    if (!toast || !toastMsg) return;
-
-    toastMsg.textContent = msg;
-    if (isSuccess) {
-      toastIcon.style.color = 'var(--primary)';
-      toastIcon.innerHTML = '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>';
-    } else {
-      toastIcon.style.color = '#ef4444';
-      toastIcon.innerHTML = '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>';
+    const msgEl = document.getElementById('toastMessage');
+    const iconEl = document.getElementById('toastIcon');
+    if (!toast || !msgEl) return;
+    
+    msgEl.textContent = msg;
+    if (iconEl) {
+      iconEl.style.color = isSuccess ? 'var(--primary)' : '#ff6b6b';
+      iconEl.innerHTML = isSuccess 
+        ? '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>'
+        : '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>';
     }
-
     toast.classList.add('show');
-    if (toastTimeout) clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => {
+    setTimeout(() => {
       toast.classList.remove('show');
-    }, 3200);
+    }, 2800);
   }
 </script>
 </body>
