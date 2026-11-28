@@ -7,10 +7,11 @@
 <meta content="منصة التواصل الحصرية." name="description"/>
 <meta content="index, follow" name="robots"/>
 
-<!-- الأيقونة الرئيسية المعتمدة لموقعك الشخصي - محفوظة ومثبتة تماماً دون أي مساس -->
-<link href="https://lh3.googleusercontent.com/aida-public/AB6AXuDFz1wR3r-X0yPj8uR7xXq6-F1r5kQ3lZ4tY8vB0mC9eA2nS5dF8gH1jK3lM6oP8rT1vW3xY5zA7bC9dE1fG3hJ5kL7mN9pQ1rS3tU5vW7xY9zA" rel="icon" type="image/png"/>
-<link href="https://lh3.googleusercontent.com/aida-public/AB6AXuDFz1wR3r-X0yPj8uR7xXq6-F1r5kQ3lZ4tY8vB0mC9eA2nS5dF8gH1jK3lM6oP8rT1vW3xY5zA7bC9dE1fG3hJ5kL7mN9pQ1rS3tU5vW7xY9zA" rel="shortcut icon" type="image/png"/>
-<link href="https://lh3.googleusercontent.com/aida-public/AB6AXuDFz1wR3r-X0yPj8uR7xXq6-F1r5kQ3lZ4tY8vB0mC9eA2nS5dF8gH1jK3lM6oP8rT1vW3xY5zA7bC9dE1fG3hJ5kL7mN9pQ1rS3tU5vW7xY9zA" rel="apple-touch-icon"/>
+<!-- الأيقونة الرسمية والدائمة للموقع الشخصي - مسار محلي موثوق ومستقر 100% -->
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"/>
+<link rel="shortcut icon" type="image/png" href="/favicon.png"/>
+<link rel="apple-touch-icon" href="/favicon.png"/>
 <link href="https://alshawery.vercel.app/" rel="canonical"/>
 
 <!-- 1. تسريع مؤشر LCP للوصول إلى 100/100: تحميل مسبق لصورتك profile.webp بالأبعاد الأصلية المتطابقة 3:2 -->
@@ -1227,10 +1228,10 @@ footer {
       } else {
         showToast('تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني', true);
         if (resetEmailInput) resetEmailInput.value = '';
-        setTimeout(() => toggleResetPasswordView(false), 2000);
+        setTimeout(() => toggleResetPasswordView(false), 2500);
       }
     } catch (err) {
-      showToast('حدث خطأ غير متوقع أثناء إرسال الرابط', false);
+      showToast('خطأ: تعذر إرسال بريد استعادة كلمة المرور', false);
     } finally {
       if (btn) {
         btn.disabled = false;
@@ -1239,44 +1240,57 @@ footer {
     }
   }
 
-  let toastTimer;
-  function showToast(message, isSuccess = true) {
+  function copyText(text, successMsg) {
+    if (!text) {
+      showToast(successMsg, true);
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(successMsg, true);
+      }).catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(successMsg, true);
+    } catch (e) {
+      showToast('فشل النسخ تلقائياً', false);
+    }
+    document.body.removeChild(ta);
+  }
+
+  let toastTimeout = null;
+  function showToast(msg, isSuccess = true) {
     const toast = document.getElementById('toastNotification');
     const toastMsg = document.getElementById('toastMessage');
     const toastIcon = document.getElementById('toastIcon');
     if (!toast || !toastMsg) return;
 
-    toastMsg.textContent = message;
-    if (toastIcon) {
-      toastIcon.style.color = isSuccess ? 'var(--primary)' : '#f87171';
-      toastIcon.innerHTML = isSuccess 
-        ? '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>'
-        : '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>';
+    toastMsg.textContent = msg;
+    if (isSuccess) {
+      toastIcon.style.color = 'var(--primary)';
+      toastIcon.innerHTML = '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>';
+    } else {
+      toastIcon.style.color = '#ef4444';
+      toastIcon.innerHTML = '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>';
     }
 
     toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
       toast.classList.remove('show');
-    }, 3000);
-  }
-
-  function copyText(text, message) {
-    if (text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text);
-      } else {
-        const temp = document.createElement("textarea");
-        temp.value = text;
-        temp.style.position = "fixed";
-        temp.style.left = "-9999px";
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-      }
-    }
-    showToast(message, true);
+    }, 3200);
   }
 </script>
 </body>
