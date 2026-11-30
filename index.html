@@ -1,23 +1,20 @@
 <!DOCTYPE html>
-<html class="dark" dir="rtl" lang="ar">
-<head>
+
+<html class="dark" dir="rtl" lang="ar"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>&#x202B;الموقع الشخصي | الشاوري | alshawery&#x202C;</title>
+<title>‫الموقع الشخصي | الشاوري | alshawery‬</title>
 <meta content="منصة التواصل الحصرية." name="description"/>
 <meta content="index, follow" name="robots"/>
-
-<!-- الأيقونة الرسمية والدائمة للموقع الشخصي - مسار محلي موثوق ومستقر 100% -->
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png"/>
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"/>
-<link rel="shortcut icon" type="image/png" href="/favicon.png"/>
-<link rel="apple-touch-icon" href="/favicon.png"/>
+<!-- الأيقونة الرسمية للموقع الشخصي -->
+<link href="/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/favicon.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/favicon.png" rel="shortcut icon" type="image/png"/>
+<link href="/favicon.png" rel="apple-touch-icon"/>
 <link href="https://alshawery.vercel.app/" rel="canonical"/>
-
-<!-- 1. تسريع مؤشر LCP للوصول إلى 100/100: تحميل مسبق لصورتك profile.webp بالأبعاد الأصلية المتطابقة 3:2 -->
-<link rel="preload" as="image" href="profile.webp" type="image/webp" fetchpriority="high"/>
-
-<!-- بيانات البنية المنظمة لمحركات البحث لجوجل -->
+<!-- تسريع مؤشر LCP: تحميل مسبق للصورة بنسبة 3:2 (600x400) -->
+<link as="image" fetchpriority="high" href="profile.webp" rel="preload" type="image/webp"/>
+<!-- بيانات البنية المنظمة لمحركات البحث -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,7 +25,6 @@
   "description": "منصة التواصل الحصرية."
 }
 </script>
-
 <!-- إعدادات بطاقة المعاينة لوسائل التواصل -->
 <meta content="الموقع الشخصي | الشاوري | alshawery" property="og:title"/>
 <meta content="منصة التواصل الحصرية." property="og:description"/>
@@ -43,8 +39,7 @@
 <meta content="الموقع الشخصي | الشاوري | alshawery" name="twitter:title"/>
 <meta content="منصة التواصل الحصرية." name="twitter:description"/>
 <meta content="https://alshawery.vercel.app/preview.jpg" name="twitter:image"/>
-
-<!-- 2. تسريع جلب الخط العربي مسبقاً بشكل غير حاجب للعرض مع display=swap -->
+<!-- تسريع جلب الخط العربي مسبقاً بشكل غير حاجب للعرض -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link as="style" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&amp;display=swap" rel="preload"/>
@@ -52,8 +47,6 @@
 <noscript>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
 </noscript>
-
-<!-- 3. نظام أنماط CSS محلي فائق السرعة والخفة (0 كيلوبايت حجب خارجي) -->
 <style>
 :root {
   --bg: #0e0d0c;
@@ -98,7 +91,7 @@ html, body {
 a { color: inherit; text-decoration: none; }
 button, input { font-family: inherit; }
 
-/* أيقونات SVG مدمجة فائقة السرعة والخفة بديلة لـ Material Symbols */
+/* أيقونات SVG مدمجة */
 .ui-icon {
   width: 20px;
   height: 20px;
@@ -108,7 +101,7 @@ button, input { font-family: inherit; }
   fill: currentColor;
 }
 
-/* خلفية متدرجة مضيئة محسوبة بـ GPU */
+/* خلفية متدرجة مضيئة */
 .ambient-glow {
   position: fixed;
   inset: 0;
@@ -153,7 +146,7 @@ button, input { font-family: inherit; }
   .container { padding-left: 1.5rem; padding-right: 1.5rem; }
 }
 
-/* الهيدر العلوي */
+/* الهيدر */
 header {
   padding-top: 1.5rem;
   padding-bottom: 0.5rem;
@@ -196,7 +189,7 @@ header {
 .btn-nav .ui-icon { color: var(--primary); transition: transform 0.2s; }
 .btn-nav:hover .ui-icon { transform: scale(1.1); }
 
-/* بطاقة البطل Hero */
+/* بطاقة Hero */
 .hero-card {
   position: relative;
   border-radius: 1.5rem;
@@ -208,6 +201,7 @@ header {
   box-shadow: 0 20px 35px -10px rgba(0,0,0,0.7);
   margin-bottom: 2.5rem;
   overflow: hidden;
+  contain: content;
 }
 @media (min-width: 640px) {
   .hero-card { padding: 2.5rem; }
@@ -233,12 +227,13 @@ header {
   }
 }
 
-/* إطار الصورة الشخصية: متطابق 100% وبدقة هندسية تامة مع نسبة أبعاد profile.webp (1536x1024 أي 3:2 تماماً) */
+/* إطار الصورة الشخصية: منع إعادة الحساب والتدفق القسري بالتطابق التام 3/2 (600x400) وعزل التصميم */
 .photo-wrapper {
   position: relative;
   flex-shrink: 0;
   width: 100%;
   max-width: 440px;
+  contain: layout paint;
 }
 @media (min-width: 1024px) {
   .photo-wrapper { max-width: 480px; }
@@ -246,6 +241,7 @@ header {
 .photo-inner {
   position: relative;
   width: 100%;
+  aspect-ratio: 3 / 2;
   border-radius: 1.125rem;
   overflow: hidden;
   border: 1px solid rgba(242, 202, 80, 0.35);
@@ -255,14 +251,13 @@ header {
   align-items: center;
   justify-content: center;
   padding: 0.375rem;
-  aspect-ratio: 1536 / 1024; /* نسبة 3:2 متطابقة تماماً مع ملف profile.webp لمنع أي فراغ أو قص */
   contain: layout paint;
 }
 .photo-inner picture,
 .photo-inner img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   border-radius: 0.75rem;
   filter: brightness(1.02) contrast(1.04);
   transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
@@ -345,6 +340,7 @@ header {
   box-shadow: 0 10px 25px rgba(0,0,0,0.5);
   transition: transform 0.25s, border-color 0.25s, background 0.25s;
   overflow: hidden;
+  contain: content;
 }
 .contact-card:hover {
   background: var(--surface-container);
@@ -477,6 +473,7 @@ header {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+  contain: content;
 }
 .form-header {
   display: flex;
@@ -549,7 +546,7 @@ footer {
   gap: 0.5rem;
 }
 
-/* نافذة عن التطبيق المنبثقة السريعة */
+/* نافذة عن التطبيق */
 #aboutModal {
   position: fixed;
   inset: 0;
@@ -637,373 +634,351 @@ footer {
 }
 </style>
 </head>
-
 <body>
-<!-- خلفية الإضاءة البصرية -->
 <div class="ambient-glow"></div>
-
-<!-- الهيدر العلوي الموحد -->
+<!-- الهيدر العلوي -->
 <header class="container">
-  <nav class="nav-bar">
-    <!-- أزرار الدخول والتسجيل في اليمين (RTL) -->
-    <div class="nav-group">
-      <button class="btn-nav" onclick="navigateTo('register')" type="button">
-        <span>إنشاء حساب</span>
-        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-      </button>
-      <button class="btn-nav" onclick="navigateTo('login')" type="button">
-        <span>تسجيل الدخول</span>
-        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10zM19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/></svg>
-      </button>
-    </div>
-
-    <!-- زر تطبيقات Android -->
-    <button class="btn-nav" onclick="navigateTo('apps')" type="button">
-      <span>تطبيق Android</span>
-      <svg class="ui-icon" viewBox="0 0 24 24"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-4.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 2.23 12.95 2 12 2c-.96 0-1.86.23-2.66.63L7.85 1.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.73 4.29 5.65 6.02 5.52 8h12.96c-.13-1.98-1.21-3.71-2.95-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg>
-    </button>
-  </nav>
+<nav class="nav-bar">
+<div class="nav-group">
+<button class="btn-nav" onclick="navigateTo('register')" type="button">
+<span>إنشاء حساب</span>
+<svg class="ui-icon" viewbox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+</button>
+<button class="btn-nav" onclick="navigateTo('login')" type="button">
+<span>تسجيل الدخول</span>
+<svg class="ui-icon" viewbox="0 0 24 24"><path d="M10 17l5-5-5-5v10zM19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"></path></svg>
+</button>
+</div>
+<button class="btn-nav" onclick="navigateTo('apps')" type="button">
+<span>تطبيق Android</span>
+<svg class="ui-icon" viewbox="0 0 24 24"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-4.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 2.23 12.95 2 12 2c-.96 0-1.86.23-2.66.63L7.85 1.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.73 4.29 5.65 6.02 5.52 8h12.96c-.13-1.98-1.21-3.71-2.95-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"></path></svg>
+</button>
+</nav>
 </header>
-
 <!-- ==================== الصفحة 1: الموقع الشخصي ==================== -->
 <main class="page-view active container" id="view-home" style="padding-top: 1rem; padding-bottom: 3rem;">
-  <section class="hero-card">
-    <div class="hero-flex">
-      <!-- إطار الصورة الشخصية: متطابق 100% مع أبعاد ملف profile.webp الفعلي (1536x1024) -->
-      <div class="photo-wrapper">
-        <div class="photo-inner">
-          <picture style="width: 100%; height: 100%; display: block;">
-            <source srcset="profile.webp" type="image/webp"/>
-            <img alt="الصورة الشخصية" decoding="async" fetchpriority="high" height="1024" width="1536" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmKLzo_mmdxVulNMKCyFWxu6sGPhJNJn6Sm9kCIWy3-yveIuW1kmNYFKkw-2bTaEPd0BNe05VzLTKu5l-Izp1Ko_WKOMyV5Tw6KX7y1vzck-2HOP6_TbsKpYyXJhBpWu-ekMXdXgJH9hAOyQZlhsqBA7zz2Iiaa5MArUUIUawz6FkHiThw5Yb2doNw1UuqtWZ44gyi-p270_pFj_RANR5YB4Kta0GwwoVhx-xGMaRBGe2eZ_bXP0OOnG12xyp6FNZAmAk"/>
-          </picture>
-        </div>
-      </div>
-      <div class="hero-text">
-        <h1 class="hero-title">
+<section class="hero-card">
+<div class="hero-flex">
+<!-- إطار الصورة الشخصية: نسبة أبعاد ثابتة 3/2 (600x400) لمنع إعادة التدفق القسري -->
+<div class="photo-wrapper">
+<div class="photo-inner">
+<picture style="width: 100%; height: 100%; display: block;">
+<source srcset="profile.webp" type="image/webp"/>
+<img alt="الصورة الشخصية" decoding="async" fetchpriority="high" height="400" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYAtDUm5Z8TFDNLaPs86zkZhGfjSmFWW11aGME8tbbAokkFF4tTX9S3xE0ghbevy60bfp2kvVEg6xxdXQ_djNfYpnoVcFOA32MU3XSBJXZ2FWs18tBeIC8iLPgTolKzlW3xgqgG5vIuJrOXafDH_z23NxO8rz9YZL1vlOBvZumnWUn5o5EIoEgNmtiJ1xG0X9OCREx2N0oOsvQxuRmq3dkJLQZebnvzVNtxu8bYW4" width="600"/>
+</picture>
+</div>
+</div>
+<div class="hero-text">
+<h1 class="hero-title">
           منصة التواصل <span class="gold-gradient">الحصرية</span>
-        </h1>
-        <p class="hero-desc">
+</h1>
+<p class="hero-desc">
           مرحباً بك في المساحة المخصصة للتواصل المباشر والفوري. تم اعتماد وتأمين القنوات الثلاث الرسمية التالية لاستقبال الرسائل والمحادثات.
         </p>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-header">
-    <span class="section-dot"></span>
-    <h2 class="section-title">قنوات الاتصال المعتمدة</h2>
-  </div>
-
-  <!-- البطاقات الثلاث -->
-  <div class="cards-grid">
-    <!-- 1. واتساب -->
-    <div class="contact-card">
-      <div>
-        <div class="card-icon-box">
-          <svg class="ui-icon" style="width:26px;height:26px;" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
-        </div>
-        <h3 class="card-title">واتساب</h3>
-      </div>
-      <div class="card-actions" style="margin-top: 2rem;">
-        <a class="btn-action-primary" href="#">
-          <span>مراسلة</span>
-          <svg class="ui-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-        </a>
-        <button class="btn-action-copy" onclick="copyText('', 'قناة الواتساب معتمدة')" title="نسخ" type="button">
-          <svg class="ui-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-          <span>نسخ</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 2. تيليجرام -->
-    <div class="contact-card">
-      <div>
-        <div class="card-icon-box">
-          <svg class="ui-icon" style="width:26px;height:26px;" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-        </div>
-        <h3 class="card-title">تيليجرام</h3>
-        <div class="card-data-badge">
-          <span class="badge-lbl">اسم المستخدم</span>
-          <span class="badge-val">@TheBestIsYetToCome3</span>
-        </div>
-      </div>
-      <div class="card-actions">
-        <a class="btn-action-primary" href="https://t.me/TheBestIsYetToCome3" rel="noopener noreferrer" target="_blank">
-          <span>محادثة</span>
-          <svg class="ui-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-        </a>
-        <button class="btn-action-copy" onclick="copyText('@TheBestIsYetToCome3', 'تم نسخ معرف التيليجرام: @TheBestIsYetToCome3')" title="نسخ المعرف" type="button">
-          <svg class="ui-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-          <span>نسخ</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 3. البريد الإلكتروني -->
-    <div class="contact-card">
-      <div>
-        <div class="card-icon-box">
-          <svg class="ui-icon" style="width:26px;height:26px;" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-        </div>
-        <h3 class="card-title">البريد الإلكتروني</h3>
-        <div class="card-data-badge">
-          <span class="badge-lbl">البريد المعتمد</span>
-          <span class="badge-val">alshawery55@yahoo.com</span>
-        </div>
-      </div>
-      <div class="card-actions">
-        <a class="btn-action-primary" href="mailto:alshawery55@yahoo.com">
-          <span>إرسال</span>
-          <svg class="ui-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-        </a>
-        <button class="btn-action-copy" onclick="copyText('alshawery55@yahoo.com', 'تم نسخ البريد الإلكتروني بنجاح')" title="نسخ الإيميل" type="button">
-          <svg class="ui-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-          <span>نسخ</span>
-        </button>
-      </div>
-    </div>
-  </div>
+</div>
+</div>
+</section>
+<div class="section-header">
+<span class="section-dot"></span>
+<h2 class="section-title">قنوات الاتصال المعتمدة</h2>
+</div>
+<div class="cards-grid">
+<!-- 1. واتساب -->
+<div class="contact-card">
+<div>
+<div class="card-icon-box">
+<svg class="ui-icon" style="width:26px;height:26px;" viewbox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"></path></svg>
+</div>
+<h3 class="card-title">واتساب</h3>
+</div>
+<div class="card-actions" style="margin-top: 2rem;">
+<a class="btn-action-primary" href="#">
+<span>مراسلة</span>
+<svg class="ui-icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg>
+</a>
+<button class="btn-action-copy" onclick="copyText('', 'قناة الواتساب معتمدة')" title="نسخ" type="button">
+<svg class="ui-icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"></path></svg>
+<span>نسخ</span>
+</button>
+</div>
+</div>
+<!-- 2. تيليجرام -->
+<div class="contact-card">
+<div>
+<div class="card-icon-box">
+<svg class="ui-icon" style="width:26px;height:26px;" viewbox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+</div>
+<h3 class="card-title">تيليجرام</h3>
+<div class="card-data-badge">
+<span class="badge-lbl">اسم المستخدم</span>
+<span class="badge-val">@TheBestIsYetToCome3</span>
+</div>
+</div>
+<div class="card-actions">
+<a class="btn-action-primary" href="https://t.me/TheBestIsYetToCome3" rel="noopener noreferrer" target="_blank">
+<span>محادثة</span>
+<svg class="ui-icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg>
+</a>
+<button class="btn-action-copy" onclick="copyText('@TheBestIsYetToCome3', 'تم نسخ معرف التيليجرام: @TheBestIsYetToCome3')" title="نسخ المعرف" type="button">
+<svg class="ui-icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"></path></svg>
+<span>نسخ</span>
+</button>
+</div>
+</div>
+<!-- 3. البريد الإلكتروني -->
+<div class="contact-card">
+<div>
+<div class="card-icon-box">
+<svg class="ui-icon" style="width:26px;height:26px;" viewbox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
+</div>
+<h3 class="card-title">البريد الإلكتروني</h3>
+<div class="card-data-badge">
+<span class="badge-lbl">البريد المعتمد</span>
+<span class="badge-val">alshawery55@yahoo.com</span>
+</div>
+</div>
+<div class="card-actions">
+<a class="btn-action-primary" href="mailto:alshawery55@yahoo.com">
+<span>إرسال</span>
+<svg class="ui-icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg>
+</a>
+<button class="btn-action-copy" onclick="copyText('alshawery55@yahoo.com', 'تم نسخ البريد الإلكتروني بنجاح')" title="نسخ الإيميل" type="button">
+<svg class="ui-icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"></path></svg>
+<span>نسخ</span>
+</button>
+</div>
+</div>
+</div>
 </main>
-
 <!-- ==================== الصفحة 2: تطبيقات Android ==================== -->
 <main class="page-view container" id="view-apps" style="padding-top: 1rem; padding-bottom: 3rem;">
-  <div class="apps-header">
-    <h1 style="font-size: 1.75rem; font-weight: 700;">تطبيقات Android</h1>
-    <button class="btn-nav" onclick="navigateTo('home')" type="button">
-      <span>العودة للموقع الشخصي</span>
-      <svg class="ui-icon" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-    </button>
-  </div>
-
-  <div class="apps-grid">
-    <!-- بطاقة Budget indicator -->
-    <div class="contact-card" style="padding: 1.5rem;">
-      <div>
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-          <div style="width: 3rem; height: 3rem; border-radius: 0.75rem; background: var(--surface-highest); border: 1px solid rgba(242,202,80,0.3); display: flex; align-items: center; justify-content: center; padding: 0.5rem; overflow: hidden;">
-            <img alt="Budget Indicator" height="48" width="48" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; filter: invert(1) brightness(200%);" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-o-b50TQPcER8KtT3BVwEsSUpWSIPIeQ9fG-fHJsYGO-eeDh-QpEeDncin4etO9USDVjc8QAamYAxXY7NonIQFOKK0_OYLx7zQXv_l6pxvSOIs0I1U60q1jEjqSDtLlJfaJtPdI8RFAE3IRVg85QVLlSW8foYyRqDxBmZpZn3-rr6fof-LhwOs0gzkmkvbt2bfSEnTeoZ5dFROLj3zNcOJEL3eZOrTybE_GLT_y59S9AxV4XkEktFXUtn4c4NjiKJOCE"/>
-          </div>
-          <div>
-            <h2 style="font-size: 1.25rem; font-weight: 700;">Budget indicator</h2>
-            <span style="font-size: 0.75rem; color: var(--secondary);">24.28 MB • الإصدار 1.0</span>
-          </div>
-        </div>
-        <p style="font-size: 0.875rem; color: var(--on-surface-variant); font-weight: 300; line-height: 1.6; margin-bottom: 1.5rem;">
+<div class="apps-header">
+<h1 style="font-size: 1.75rem; font-weight: 700;">تطبيقات Android</h1>
+<button class="btn-nav" onclick="navigateTo('home')" type="button">
+<span>العودة للموقع الشخصي</span>
+<svg class="ui-icon" viewbox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg>
+</button>
+</div>
+<div class="apps-grid">
+<!-- بطاقة Budget indicator بالأيقونة المدمجة الخالصة (Inline SVG) -->
+<div class="contact-card" style="padding: 1.5rem;">
+<div>
+<div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+<div style="width: 3rem; height: 3rem; border-radius: 0.75rem; background: var(--surface-highest); border: 1px solid rgba(242,202,80,0.3); display: flex; align-items: center; justify-content: center; padding: 0.5rem; flex-shrink: 0;">
+<svg style="width: 100%; height: 100%; fill: var(--primary);" viewbox="0 0 24 24">
+<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z"></path>
+</svg>
+</div>
+<div>
+<h2 style="font-size: 1.25rem; font-weight: 700;">Budget indicator</h2>
+<span style="font-size: 0.75rem; color: var(--secondary);">24.28 MB • الإصدار 1.0</span>
+</div>
+</div>
+<p style="font-size: 0.875rem; color: var(--on-surface-variant); font-weight: 300; line-height: 1.6; margin-bottom: 1.5rem;">
           تطبيق خاص لمعرفة حالة الرصيد، ومن خلاله تستطيع معرفة كافة التفاصيل المتعلقة برصيدك بدقة وسهولة.
         </p>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-        <button class="btn-nav" style="width: 100%; height: 2.75rem; justify-content: center;" onclick="openAboutModal()" type="button">
-          <svg class="ui-icon" style="color: var(--primary);" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-          <span>عن التطبيق</span>
-        </button>
-        <a class="btn-nav" style="width: 100%; height: 2.75rem; justify-content: center;" download="BudgetIndicator.apk" href="BudgetIndicator.apk">
-          <svg class="ui-icon" style="color: var(--primary);" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-          <span>تحميل التطبيق</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- خانة التطبيقات القادمة -->
-    <div style="border-radius: 1rem; background: rgba(32, 30, 29, 0.3); border: 1px dashed rgba(65, 59, 44, 0.3); min-height: 220px;"></div>
-  </div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 0.75rem;">
+<button class="btn-nav" onclick="openAboutModal()" style="width: 100%; height: 2.75rem; justify-content: center;" type="button">
+<svg class="ui-icon" style="color: var(--primary);" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path></svg>
+<span>عن التطبيق</span>
+</button>
+<a class="btn-nav" download="BudgetIndicator.apk" href="BudgetIndicator.apk" style="width: 100%; height: 2.75rem; justify-content: center;">
+<svg class="ui-icon" style="color: var(--primary);" viewbox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+<span>تحميل التطبيق</span>
+</a>
+</div>
+</div>
+<!-- خانة التطبيقات القادمة -->
+<div style="border-radius: 1rem; background: rgba(32, 30, 29, 0.3); border: 1px dashed rgba(65, 59, 44, 0.3); min-height: 220px;"></div>
+</div>
 </main>
-
 <!-- ==================== الصفحة 3: تسجيل الدخول ==================== -->
 <main class="page-view container" id="view-login">
-  <div class="form-box">
-    <div class="form-header">
-      <h2 style="font-size: 1.25rem; font-weight: 700;">تسجيل الدخول</h2>
-      <button style="font-size: 0.75rem; color: var(--outline); background: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.25rem;" onclick="navigateTo('home')" type="button">
-        <span>الرئيسية</span>
-        <svg class="ui-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-      </button>
-    </div>
-
-    <form style="display: flex; flex-direction: column; gap: 1rem;" id="loginForm" onsubmit="handleLogin(event)">
-      <div id="loginFieldsBlock" style="display: flex; flex-direction: column; gap: 1rem;">
-        <div>
-          <label class="input-label">البريد الإلكتروني</label>
-          <input class="input-field" id="loginEmail" placeholder="name@example.com" required type="email"/>
-        </div>
-        <div>
-          <label class="input-label">كلمة المرور</label>
-          <div style="position: relative; display: flex; align-items: center;">
-            <input class="input-field" id="loginPassword" placeholder="••••••••" required style="padding-left: 2.75rem;" type="password"/>
-            <button style="position: absolute; left: 0.75rem; background: none; border: none; color: var(--outline); cursor: pointer;" onclick="togglePasswordVisibility('loginPassword', this)" title="إظهار/إخفاء" type="button">
-              <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-            </button>
-          </div>
-          <div style="display: flex; justify-content: flex-end; margin-top: 0.5rem;">
-            <button style="font-size: 0.75rem; color: var(--outline); background: none; border: none; cursor: pointer;" onclick="toggleResetPasswordView(true)" type="button">
+<div class="form-box">
+<div class="form-header">
+<h2 style="font-size: 1.25rem; font-weight: 700;">تسجيل الدخول</h2>
+<button onclick="navigateTo('home')" style="font-size: 0.75rem; color: var(--outline); background: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.25rem;" type="button">
+<span>الرئيسية</span>
+<svg class="ui-icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg>
+</button>
+</div>
+<form id="loginForm" onsubmit="handleLogin(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+<div id="loginFieldsBlock" style="display: flex; flex-direction: column; gap: 1rem;">
+<div>
+<label class="input-label">البريد الإلكتروني</label>
+<input class="input-field" id="loginEmail" placeholder="name@example.com" required="" type="email"/>
+</div>
+<div>
+<label class="input-label">كلمة المرور</label>
+<div style="position: relative; display: flex; align-items: center;">
+<input class="input-field" id="loginPassword" placeholder="••••••••" required="" style="padding-left: 2.75rem;" type="password"/>
+<button onclick="togglePasswordVisibility('loginPassword', this)" style="position: absolute; left: 0.75rem; background: none; border: none; color: var(--outline); cursor: pointer;" title="إظهار/إخفاء" type="button">
+<svg class="ui-icon" viewbox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path></svg>
+</button>
+</div>
+<div style="display: flex; justify-content: flex-end; margin-top: 0.5rem;">
+<button onclick="toggleResetPasswordView(true)" style="font-size: 0.75rem; color: var(--outline); background: none; border: none; cursor: pointer;" type="button">
               نسيت كلمة المرور؟
             </button>
-          </div>
-        </div>
-        <button class="btn-submit" id="loginSubmitBtn" type="submit">
-          <span>دخول</span>
-          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10zM19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/></svg>
-        </button>
-      </div>
-
-      <div class="hidden" id="resetPasswordBlock" style="display: none; flex-direction: column; gap: 1rem;">
-        <div style="padding: 0.875rem; border-radius: 0.75rem; background: var(--surface-lowest); border: 1px solid rgba(65, 59, 44, 0.4); font-size: 0.75rem; color: var(--on-surface-variant); line-height: 1.6;">
+</div>
+</div>
+<button class="btn-submit" id="loginSubmitBtn" type="submit">
+<span>دخول</span>
+<svg class="ui-icon" viewbox="0 0 24 24"><path d="M10 17l5-5-5-5v10zM19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"></path></svg>
+</button>
+</div>
+<div class="hidden" id="resetPasswordBlock" style="display: none; flex-direction: column; gap: 1rem;">
+<div style="padding: 0.875rem; border-radius: 0.75rem; background: var(--surface-lowest); border: 1px solid rgba(65, 59, 44, 0.4); font-size: 0.75rem; color: var(--on-surface-variant); line-height: 1.6;">
           أدخل بريدك الإلكتروني المسجل وسنرسل لك رابطاً لإعادة تعيين كلمة المرور فوراً عبر صفحة الاستعادة المخصصة.
         </div>
-        <div>
-          <label class="input-label">البريد الإلكتروني لاستعادة الحساب</label>
-          <input class="input-field" id="resetEmail" placeholder="name@example.com" type="email"/>
-        </div>
-        <button class="btn-submit" id="resetSubmitBtn" onclick="handleResetPassword(event)" type="button">
-          <span>إرسال رابط استعادة كلمة المرور</span>
-          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-        </button>
-        <div style="display: flex; justify-content: center; padding-top: 0.5rem;">
-          <button style="font-size: 0.75rem; color: var(--outline); background: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.25rem;" onclick="toggleResetPasswordView(false)" type="button">
-            <svg class="ui-icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4v-2z"/></svg>
-            <span>العودة لتسجيل الدخول</span>
-          </button>
-        </div>
-      </div>
-    </form>
-
-    <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(65, 59, 44, 0.2); text-align: center;">
-      <p style="font-size: 0.75rem; color: var(--outline);">ليس لديك حساب؟ 
-        <button style="color: var(--primary); font-weight: 600; background: none; border: none; cursor: pointer; text-decoration: underline;" onclick="navigateTo('register')" type="button">إنشاء حساب جديد</button>
-      </p>
-    </div>
-  </div>
+<div>
+<label class="input-label">البريد الإلكتروني لاستعادة الحساب</label>
+<input class="input-field" id="resetEmail" placeholder="name@example.com" type="email"/>
+</div>
+<button class="btn-submit" id="resetSubmitBtn" onclick="handleResetPassword(event)" type="button">
+<span>إرسال رابط استعادة كلمة المرور</span>
+<svg class="ui-icon" viewbox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+</button>
+<div style="display: flex; justify-content: center; padding-top: 0.5rem;">
+<button onclick="toggleResetPasswordView(false)" style="font-size: 0.75rem; color: var(--outline); background: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.25rem;" type="button">
+<svg class="ui-icon" style="width:14px;height:14px;" viewbox="0 0 24 24"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4v-2z"></path></svg>
+<span>العودة لتسجيل الدخول</span>
+</button>
+</div>
+</div>
+</form>
+<div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(65, 59, 44, 0.2); text-align: center;">
+<p style="font-size: 0.75rem; color: var(--outline);">ليس لديك حساب؟ 
+        <button onclick="navigateTo('register')" style="color: var(--primary); font-weight: 600; background: none; border: none; cursor: pointer; text-decoration: underline;" type="button">إنشاء حساب جديد</button>
+</p>
+</div>
+</div>
 </main>
-
 <!-- ==================== الصفحة 4: إنشاء حساب ==================== -->
 <main class="page-view container" id="view-register">
-  <div class="form-box">
-    <div class="form-header">
-      <h2 style="font-size: 1.25rem; font-weight: 700;">إنشاء حساب جديد</h2>
-      <button style="font-size: 0.75rem; color: var(--outline); background: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.25rem;" onclick="navigateTo('home')" type="button">
-        <span>الرئيسية</span>
-        <svg class="ui-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-      </button>
-    </div>
-    <form style="display: flex; flex-direction: column; gap: 1rem;" id="registerForm" onsubmit="handleRegister(event)">
-      <div>
-        <label class="input-label">الاسم الكامل</label>
-        <input class="input-field" id="regName" placeholder="الاسم الكامل" required type="text"/>
-      </div>
-      <div>
-        <label class="input-label">البريد الإلكتروني</label>
-        <input class="input-field" id="regEmail" placeholder="name@example.com" required type="email"/>
-      </div>
-      <div>
-        <label class="input-label">كلمة المرور (6 أحرف أو أرقام على الأقل)</label>
-        <div style="position: relative; display: flex; align-items: center;">
-          <input class="input-field" id="regPassword" minlength="6" placeholder="••••••••" required style="padding-left: 2.75rem;" type="password"/>
-          <button style="position: absolute; left: 0.75rem; background: none; border: none; color: var(--outline); cursor: pointer;" onclick="togglePasswordVisibility('regPassword', this)" title="إظهار/إخفاء" type="button">
-            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-          </button>
-        </div>
-      </div>
-      <button class="btn-submit" id="regSubmitBtn" type="submit">
-        <span>تسجيل الحساب الآن</span>
-        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-      </button>
-    </form>
-    <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(65, 59, 44, 0.2); text-align: center;">
-      <p style="font-size: 0.75rem; color: var(--outline);">لديك حساب بالفعل؟ 
-        <button style="color: var(--primary); font-weight: 600; background: none; border: none; cursor: pointer; text-decoration: underline;" onclick="navigateTo('login')" type="button">تسجيل الدخول</button>
-      </p>
-    </div>
-  </div>
+<div class="form-box">
+<div class="form-header">
+<h2 style="font-size: 1.25rem; font-weight: 700;">إنشاء حساب جديد</h2>
+<button onclick="navigateTo('home')" style="font-size: 0.75rem; color: var(--outline); background: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.25rem;" type="button">
+<span>الرئيسية</span>
+<svg class="ui-icon" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg>
+</button>
+</div>
+<form id="registerForm" onsubmit="handleRegister(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+<div>
+<label class="input-label">الاسم الكامل</label>
+<input class="input-field" id="regName" placeholder="الاسم الكامل" required="" type="text"/>
+</div>
+<div>
+<label class="input-label">البريد الإلكتروني</label>
+<input class="input-field" id="regEmail" placeholder="name@example.com" required="" type="email"/>
+</div>
+<div>
+<label class="input-label">كلمة المرور (6 أحرف أو أرقام على الأقل)</label>
+<div style="position: relative; display: flex; align-items: center;">
+<input class="input-field" id="regPassword" minlength="6" placeholder="••••••••" required="" style="padding-left: 2.75rem;" type="password"/>
+<button onclick="togglePasswordVisibility('regPassword', this)" style="position: absolute; left: 0.75rem; background: none; border: none; color: var(--outline); cursor: pointer;" title="إظهار/إخفاء" type="button">
+<svg class="ui-icon" viewbox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path></svg>
+</button>
+</div>
+</div>
+<button class="btn-submit" id="regSubmitBtn" type="submit">
+<span>تسجيل الحساب الآن</span>
+<svg class="ui-icon" viewbox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+</button>
+</form>
+<div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(65, 59, 44, 0.2); text-align: center;">
+<p style="font-size: 0.75rem; color: var(--outline);">لديك حساب بالفعل؟ 
+        <button onclick="navigateTo('login')" style="color: var(--primary); font-weight: 600; background: none; border: none; cursor: pointer; text-decoration: underline;" type="button">تسجيل الدخول</button>
+</p>
+</div>
+</div>
 </main>
-
-<!-- الفوتر المعتمد -->
+<!-- الفوتر -->
 <footer>
-  <div class="container footer-text">
-    <p>© 2026 جميع الحقوق محفوظة.</p>
-    <a style="font-size: 0.6875rem; color: var(--outline);" href="privacy.html">سياسة الخصوصية</a>
-  </div>
+<div class="container footer-text">
+<p>© 2026 جميع الحقوق محفوظة.</p>
+<a href="privacy.html" style="font-size: 0.6875rem; color: var(--outline);">سياسة الخصوصية</a>
+</div>
 </footer>
-
-<!-- نافذة عن التطبيق المنبثقة السريعة -->
+<!-- نافذة عن التطبيق بالأيقونة المدمجة الخالصة (Inline SVG) -->
 <div id="aboutModal">
-  <div class="modal-content">
-    <div class="modal-header">
-      <div style="display: flex; align-items: center; gap: 0.75rem;">
-        <div style="width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; background: var(--surface-highest); border: 1px solid rgba(242,202,80,0.4); display: flex; align-items: center; justify-content: center; padding: 0.375rem; flex-shrink: 0;">
-          <img alt="Budget Indicator" height="40" width="40" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; filter: invert(1) brightness(200%);" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-o-b50TQPcER8KtT3BVwEsSUpWSIPIeQ9fG-fHJsYGO-eeDh-QpEeDncin4etO9USDVjc8QAamYAxXY7NonIQFOKK0_OYLx7zQXv_l6pxvSOIs0I1U60q1jEjqSDtLlJfaJtPdI8RFAE3IRVg85QVLlSW8foYyRqDxBmZpZn3-rr6fof-LhwOs0gzkmkvbt2bfSEnTeoZ5dFROLj3zNcOJEL3eZOrTybE_GLT_y59S9AxV4XkEktFXUtn4c4NjiKJOCE"/>
-        </div>
-        <div>
-          <h3 style="font-size: 1rem; font-weight: 700; line-height: 1.2;">Budget indicator</h3>
-          <span style="font-size: 0.75rem; color: var(--secondary);">24.28 MB • الإصدار 1.0</span>
-        </div>
-      </div>
-      <button style="width: 2.25rem; height: 2.25rem; border-radius: 0.75rem; background: var(--surface-highest); border: 1px solid rgba(65, 59, 44, 0.5); color: var(--outline); cursor: pointer; display: flex; align-items: center; justify-content: center;" onclick="closeAboutModal()" title="إغلاق" type="button">
-        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-      </button>
-    </div>
-
-    <div class="modal-body">
-      <div style="padding-bottom: 0.75rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(65, 59, 44, 0.3); display: flex; flex-direction: column; gap: 0.75rem;">
-        <p style="font-weight: 600;">
+<div class="modal-content">
+<div class="modal-header">
+<div style="display: flex; align-items: center; gap: 0.75rem;">
+<div style="width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; background: var(--surface-highest); border: 1px solid rgba(242,202,80,0.4); display: flex; align-items: center; justify-content: center; padding: 0.4rem; flex-shrink: 0;">
+<svg style="width: 100%; height: 100%; fill: var(--primary);" viewbox="0 0 24 24">
+<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z"></path>
+</svg>
+</div>
+<div>
+<h3 style="font-size: 1rem; font-weight: 700; line-height: 1.2;">Budget indicator</h3>
+<span style="font-size: 0.75rem; color: var(--secondary);">24.28 MB • الإصدار 1.0</span>
+</div>
+</div>
+<button onclick="closeAboutModal()" style="width: 2.25rem; height: 2.25rem; border-radius: 0.75rem; background: var(--surface-highest); border: 1px solid rgba(65, 59, 44, 0.5); color: var(--outline); cursor: pointer; display: flex; align-items: center; justify-content: center;" title="إغلاق" type="button">
+<svg class="ui-icon" viewbox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</div>
+<div class="modal-body">
+<div style="padding-bottom: 0.75rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(65, 59, 44, 0.3); display: flex; flex-direction: column; gap: 0.75rem;">
+<p style="font-weight: 600;">
           في إدارة الميزانية، رقم الرصيد وحده لا يكفي. الأهم أن ترى ما تبقّى من الشهر إلى جانب ما تبقّى من رصيدك، لتفهم وضعك قبل أن تتفاجأ بنهاية الشهر.
         </p>
-        <p style="color: var(--on-surface-variant);">
+<p style="color: var(--on-surface-variant);">
           يجمع مؤشر الميزانية هذين المؤشرين في واجهة واحدة: «المتبقي من الشهر» يوضح نسبة الأيام المتبقية من الشهر الحالي، و«المتبقي من الرصيد» يوضح نسبة رصيدك الحالي مقارنة برصيد بداية الشهر المسجّل. اقرأهما جنباً إلى جنب لتلاحظ إن كان رصيدك يتناقص أسرع من الوقت. فإذا بقي نحو نصف الشهر، بينما انخفض الرصيد إلى نحو الربع، يظهر لك هذا الفرق بوضوح وتستطيع أن تعيد ضبط إنفاقك مبكراً.
         </p>
-        <p style="color: var(--on-surface-variant);">
+<p style="color: var(--on-surface-variant);">
           مؤشر الميزانية يحوّل سجلّك اليدوي إلى قراءة عملية: كم بقي؟ ما الحد اليومي المناسب وفق رصيدك والأيام المتبقية؟ وإلى متى قد يغطيك معدل إنفاقك المسجّل؟
         </p>
-      </div>
-
-      <div style="display: flex; flex-direction: column; gap: 1rem;">
-        <div>
-          <h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• رصيدك في لمحة</h4>
-          <p style="color: var(--on-surface-variant);">تعرض اللوحة الرئيسية الرصيد المتبقي، والحد اليومي المحسوب من رصيدك والأيام المتبقية، وعدد الأيام المتبقية، ونسبة الشهر الباقية، ونسبة الرصيد الباقي مقارنة برصيد بداية الشهر. وتساعد الألوان المتدرجة في مؤشر الرصيد على ملاحظة انخفاضه بسرعة.</p>
-        </div>
-        <div>
-          <h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• سجّل حركاتك بنفسك</h4>
-          <p style="color: var(--on-surface-variant);">أدخل رصيدك الافتتاحي لبدء السجل، ثم أضف المدخول والنفقات من واجهة تسجيل مخصصة. تُحدَّث قراءة الميزانية والتحليلات وفق الحركات التي تسجّلها. مؤشر الميزانية للميزانية اليدوية، ولا يحتاج إلى ربط حسابك البنكي.</p>
-        </div>
-        <div>
-          <h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• افهم أداءك أسبوعاً وشهراً وسنة</h4>
-          <p style="color: var(--on-surface-variant);">في قسم التحليل المالي، اختر هذا الأسبوع أو هذا الشهر أو هذه السنة لمراجعة الدخل، والنفقات، والصافي التراكمي. تساعدك الرسوم على رؤية ما دخل إلى ميزانيتك وما خرج منها، ومتابعة أثر الحركات المسجلة عبر الفترة.</p>
-        </div>
-        <div>
-          <h4 style="font-weight: 700; color: var(--primary); margin-كتب: 0.25rem;">• راقب اتجاه الرصيد وقارن الأداء</h4>
-          <p style="color: var(--on-surface-variant);">تابع اتجاه رصيدك على مدى الأسبوع أو الشهر أو السنة. وقارن الشهر الحالي بالشهر السابق، مع مؤشرات توضح مقدار التغير وحصة الرصيد الحالية. تساعدك المقارنة على فهم الاتجاه، لا الاكتفاء برقم اليوم.</p>
-        </div>
-        <div>
-          <h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• خطّط لما تبقّى من السنة</h4>
-          <p style="color: var(--on-surface-variant);">تعرض خطة الرصيد الحد اليومي الذي يساعدك على توزيع رصيدك الحالي حتى نهاية كل شهر متبقٍ من السنة، مع عدد الأيام والحد اليومي لكل نهاية شهر. تُحسب الخطة من تاريخ اليوم، وتشمل اليوم الحالي، لتعرف كيف يؤثر استمرارك في الإنفاق على رصيدك.</p>
-        </div>
-        <div>
-          <h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• اختبر أثر المصروف قبل أن تقرره</h4>
-          <p style="color: var(--on-surface-variant);">هل تفكر في مصروف إضافي؟ أدخل قيمته في محاكي «ماذا لو؟» لتشاهد الرصيد المتوقع بعده، والحد اليومي الجديد، والفرق عن المسموح حالياً، وآخر يوم يغطيه الرصيد وفق البيانات المتاحة. جرّب أثر المصروف على خطتك قبل اتخاذ القرار.</p>
-        </div>
-        <div>
-          <h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• قراءة تحليلية مبنية على بياناتك</h4>
-          <p style="color: var(--on-surface-variant);">يربط التحليل الذكي بين الرصيد ومعدل الإنفاق والأيام المتبقية، ويقارن متوسط مصروفاتك المسجّل بالحد اليومي المخطط. كما يوضح مستوى كفاية البيانات، فإذا لم تكن الحركات كافية لقراءة موثوقة، يخبرك بذلك بدلاً من عرض نتيجة توحي بدقة غير متاحة.</p>
-        </div>
-        <div>
-          <h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• أخفِ المبالغ على الشاشة</h4>
-          <p style="color: var(--on-surface-variant);">أخفِ المبالغ الظاهرة بلمسة، وتعود مخفية تلقائياً عند مغادرة الصفحة أو فقدان الشاشة للتركيز. إخفاء بصري سريع يساعدك على عدم إبقاء أرقام ميزانيتك معروضة أمام الآخرين.</p>
-        </div>
-        <div style="padding-top: 0.75rem; border-top: 1px solid rgba(65, 59, 44, 0.3);">
-          <p style="color: var(--primary); font-weight: 600;">مؤشر الميزانية أداة لإدارة الميزانية يدوياً. راقب الوقت المتبقي مقابل الرصيد المتبقي، افهم وتيرة إنفاقك، وخطط لقراراتك اليومية على أساس أوضح.</p>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
-
+<div style="display: flex; flex-direction: column; gap: 1rem;">
+<div>
+<h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• رصيدك في لمحة</h4>
+<p style="color: var(--on-surface-variant);">تعرض اللوحة الرئيسية الرصيد المتبقي، والحد اليومي المحسوب من رصيدك والأيام المتبقية، وعدد الأيام المتبقية، ونسبة الشهر الباقية، ونسبة الرصيد الباقي مقارنة برصيد بداية الشهر. وتساعد الألوان المتدرجة في مؤشر الرصيد على ملاحظة انخفاضه بسرعة.</p>
+</div>
+<div>
+<h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• سجّل حركاتك بنفسك</h4>
+<p style="color: var(--on-surface-variant);">أدخل رصيدك الافتتاحي لبدء السجل، ثم أضف المدخول والنفقات من واجهة تسجيل مخصصة. تُحدَّث قراءة الميزانية والتحليلات وفق الحركات التي تسجّلها. مؤشر الميزانية للميزانية اليدوية، ولا يحتاج إلى ربط حسابك البنكي.</p>
+</div>
+<div>
+<h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• افهم أداءك أسبوعاً وشهراً وسنة</h4>
+<p style="color: var(--on-surface-variant);">في قسم التحليل المالي، اختر هذا الأسبوع أو هذا الشهر أو هذه السنة لمراجعة الدخل، والنفقات، والصافي التراكمي. تساعدك الرسوم على رؤية ما دخل إلى ميزانيتك وما خرج منها، ومتابعة أثر الحركات المسجلة عبر الفترة.</p>
+</div>
+<div>
+<h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• راقب اتجاه الرصيد وقارن الأداء</h4>
+<p style="color: var(--on-surface-variant);">تابع اتجاه رصيدك على مدى الأسبوع أو الشهر أو السنة. وقارن الشهر الحالي بالشهر السابق، مع مؤشرات توضح مقدار التغير وحصة الرصيد الحالية. تساعدك المقارنة على فهم الاتجاه، لا الاكتفاء برقم اليوم.</p>
+</div>
+<div>
+<h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• خطّط لما تبقّى من السنة</h4>
+<p style="color: var(--on-surface-variant);">تعرض خطة الرصيد الحد اليومي الذي يساعدك على توزيع رصيدك الحالي حتى نهاية كل شهر متبقٍ من السنة، مع عدد الأيام والحد اليومي لكل نهاية شهر. تُحسب الخطة من تاريخ اليوم، وتشمل اليوم الحالي، لتعرف كيف يؤثر استمرارك في الإنفاق على رصيدك.</p>
+</div>
+<div>
+<h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• اختبر أثر المصروف قبل أن تقرره</h4>
+<p style="color: var(--on-surface-variant);">هل تفكر في مصروف إضافي؟ أدخل قيمته في محاكي «ماذا لو؟» لتشاهد الرصيد المتوقع بعده، والحد اليومي الجديد، والفرق عن المسموح حالياً، وآخر يوم يغطيه الرصيد وفق البيانات المتاحة. جرّب أثر المصروف على خطتك قبل اتخاذ القرار.</p>
+</div>
+<div>
+<h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• قراءة تحليلية مبنية على بياناتك</h4>
+<p style="color: var(--on-surface-variant);">يربط التحليل الذكي بين الرصيد ومعدل الإنفاق والأيام المتبقية، ويقارن متوسط مصروفاتك المسجّل بالحد اليومي المخطط. كما يوضح مستوى كفاية البيانات، فإذا لم تكن الحركات كافية لقراءة موثوقة، يخبرك بذلك بدلاً من عرض نتيجة توحي بدقة غير متاحة.</p>
+</div>
+<div>
+<h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• أخفِ المبالغ على الشاشة</h4>
+<p style="color: var(--on-surface-variant);">أخفِ المبالغ الظاهرة بلمسة، وتعود مخفية تلقائياً عند مغادرة الصفحة أو فقدان الشاشة للتركيز. إخفاء بصري سريع يساعدك على عدم إبقاء أرقام ميزانيتك معروضة أمام الآخرين.</p>
+</div>
+<div style="padding-top: 0.75rem; border-top: 1px solid rgba(65, 59, 44, 0.3);">
+<p style="color: var(--primary); font-weight: 600;">مؤشر الميزانية أداة لإدارة الميزانية يدوياً. راقب الوقت المتبقي مقابل الرصيد المتبقي، افهم وتيرة إنفاقك، وخطط لقراراتك اليومية على أساس أوضح.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 <!-- توست الإشعار -->
 <div id="toastNotification">
-  <svg class="ui-icon" id="toastIcon" style="color: var(--primary);" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-  <span id="toastMessage">تمت العملية بنجاح</span>
+<svg class="ui-icon" id="toastIcon" style="color: var(--primary);" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg>
+<span id="toastMessage">تمت العملية بنجاح</span>
 </div>
-
-<!-- 4. سكريبت تحميل Google Analytics بذكاء فائق عند أول تفاعل أو بعد 2.5 ثانية (يحقق TBT = 0 للوصول إلى 100) -->
+<!-- تحميل Google Analytics بذكاء على أول تفاعل أو بعد مهلة 3.5 ثانية لتحقيق 0 TBT -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -1020,16 +995,12 @@ footer {
     gtag('config', 'G-DQS9KWG4HY');
   }
 
-  // تفعيل التحليلات فوراً عند أول تفاعل حقيقي من الزائر
-  ['scroll', 'mousemove', 'touchstart', 'click', 'keydown'].forEach(evt => {
+  ['scroll', 'touchstart', 'mousemove', 'click', 'keydown'].forEach(evt => {
     window.addEventListener(evt, initGoogleAnalytics, { once: true, passive: true });
   });
 
-  // أو تشغيلها تلقائياً بعد مهلة قصيرة إذا لم يلمس الشاشة
-  setTimeout(initGoogleAnalytics, 2500);
+  setTimeout(initGoogleAnalytics, 3500);
 </script>
-
-<!-- سكريبتات Supabase والتنقل عند الطلب -->
 <script>
   const SUPABASE_URL = "https://jzfqyhskxfsfsrglmbac.supabase.co";
   const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp6ZnF5aHNreGZzZnNyZ2xtYmFjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5MDUyMDMsImV4cCI6MjEwNzQ4MTIwM30.5Wx2X8GgXQWQ4_W6vExY3QZ_PhND3T_D68Iq-03LjYE";
@@ -1281,5 +1252,4 @@ footer {
     }, 3000);
   }
 </script>
-</body>
-</html>
+</body></html>
