@@ -970,7 +970,7 @@ footer {
           <p style="color: var(--on-surface-variant);">في قسم التحليل المالي، اختر هذا الأسبوع أو هذا الشهر أو هذه السنة لمراجعة الدخل، والنفقات، والصافي التراكمي. تساعدك الرسوم على رؤية ما دخل إلى ميزانيتك وما خرج منها، ومتابعة أثر الحركات المسجلة عبر الفترة.</p>
         </div>
         <div>
-          <h4 style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">• راقب اتجاه الرصيد وقارن الأداء</h4>
+          <h4 style="font-weight: 700; color: var(--primary); margin-كتب: 0.25rem;">• راقب اتجاه الرصيد وقارن الأداء</h4>
           <p style="color: var(--on-surface-variant);">تابع اتجاه رصيدك على مدى الأسبوع أو الشهر أو السنة. وقارن الشهر الحالي بالشهر السابق، مع مؤشرات توضح مقدار التغير وحصة الرصيد الحالية. تساعدك المقارنة على فهم الاتجاه، لا الاكتفاء برقم اليوم.</p>
         </div>
         <div>
@@ -1015,9 +1015,9 @@ footer {
     gaLoaded = true;
     const gaScript = document.createElement('script');
     gaScript.async = true;
-    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-M443VPNSZH";
+    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-DQS9KWG4HY";
     document.head.appendChild(gaScript);
-    gtag('config', 'G-M443VPNSZH');
+    gtag('config', 'G-DQS9KWG4HY');
   }
 
   // تفعيل التحليلات فوراً عند أول تفاعل حقيقي من الزائر
@@ -1248,27 +1248,37 @@ footer {
     navigator.clipboard.writeText(text).then(() => {
       showToast(successMsg, true);
     }).catch(() => {
-      showToast("تعذر نسخ النص تلقائياً", false);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(successMsg, true);
     });
   }
 
+  let toastTimer = null;
   function showToast(msg, isSuccess = true) {
     const toast = document.getElementById('toastNotification');
-    const msgEl = document.getElementById('toastMessage');
-    const iconEl = document.getElementById('toastIcon');
-    if (!toast || !msgEl) return;
-    
-    msgEl.textContent = msg;
-    if (iconEl) {
-      iconEl.style.color = isSuccess ? 'var(--primary)' : '#ff6b6b';
-      iconEl.innerHTML = isSuccess 
-        ? '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>'
-        : '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>';
+    const toastMsg = document.getElementById('toastMessage');
+    const toastIcon = document.getElementById('toastIcon');
+    if (!toast) return;
+
+    toastMsg.innerText = msg;
+    if (isSuccess) {
+      toastIcon.style.color = 'var(--primary)';
+      toastIcon.innerHTML = '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>';
+    } else {
+      toastIcon.style.color = '#ff6b6b';
+      toastIcon.innerHTML = '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>';
     }
+
     toast.classList.add('show');
-    setTimeout(() => {
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
       toast.classList.remove('show');
-    }, 2800);
+    }, 3000);
   }
 </script>
 </body>
